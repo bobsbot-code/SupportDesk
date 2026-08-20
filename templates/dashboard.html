@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}SupportDesk - Dashboard{% endblock %}
+{% block content %}
+    <h1>Welcome, {{ name }}!</h1>
+
+    <p><a href="/tickets/new">Create Ticket</a></p>
+
+    <h2>Your Tickets</h2>
+    {% if tickets %}
+        <table border="1" cellpadding="6">
+            <tr>
+                <th>Subject</th>
+                <th>Priority</th>
+                <th>Status</th>
+            </tr>
+            {% for ticket in tickets %}
+            <tr>
+                <td>{{ ticket['subject'] }}</td>
+                <td>{{ ticket['priority'] }}</td>
+                <td>{{ ticket['status'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No tickets yet.</p>
+    {% endif %}
+{% endblock %}

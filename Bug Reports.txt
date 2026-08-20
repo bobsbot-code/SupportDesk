@@ -1,0 +1,85 @@
+BUG-001 — Registration form accepts invalid email format
+
+Environment: Chrome / Windows, local dev server (127.0.0.1:5000)
+
+Steps to reproduce:
+1. Navigate to /register
+2. Enter Name: "Test User"
+3. Enter Email: "adnybobola@gmail.c"
+4. Enter Password: "Password123"
+5. Click "Create Account"
+
+Expected result: Form should reject the email and show an error
+                  (e.g. "Please enter a valid email address")
+
+Actual result: Form accepts the email as-is and registers the user
+
+Severity: Medium
+Status: Fixed
+
+________________________________________________________________________________________________________________
+
+FEATURE-001 — Add email verification on registration
+
+Description: Currently, any syntactically valid email format is accepted 
+at registration, including valid-but-unintended domains (e.g. typos like 
+gmail.co instead of gmail.com). There is no way to confirm the user 
+actually owns/controls the email address they registered with.
+
+Proposed solution: Send a confirmation link/token to the provided email 
+after registration. Account remains inactive (or restricted) until the 
+user clicks the link, confirming the address is real and reachable.
+
+Priority: Medium
+Status: Proposed
+
+________________________________________________________________________________________________________________
+
+BUG-002 — Registration form accepts invalid password format
+
+Environment: Chrome / Windows, local dev server (127.0.0.1:5000)
+
+Steps to reproduce:
+1. Navigate to /register
+2. Enter Name: "Test User"
+3. Enter Email: "adnybobola@gmail.com"
+4. Enter Password: "pass"
+5. Click "Create Account"
+
+Expected result: Form should reject the password and show an error
+                  (e.g. "Password must be at least 8 characters long")
+
+Actual result: Form accepts the password as-is and registers the user
+
+Severity: Medium
+Status: Fixed
+________________________________________________________________________________________________________________
+
+BUG-003 — Dashboard accessible without authentication
+
+Environment: Chrome Incognito / Windows, local dev server (127.0.0.1:5000)
+
+Steps to reproduce:
+1. Open a new incognito window (no active session)
+2. Navigate directly to /dashboard
+
+Expected result: User should be redirected to /login
+Actual result: Dashboard loads and displays "Welcome None!" — 
+                page renders with no user data and no ticket data protected
+
+Severity: High
+Status: Fixed
+
+________________________________________________________________________________________________________________
+
+FEATURE-002 — Add navigation buttons/links on pages
+
+Description: Currently, all pages are islands and require user to manually
+type in links which is not good user experience
+
+Proposed solution: Create a central html file called base.html that houses html code block 
+to arrange and input important navigation links which replaces manual typing of the addresses
+and centralizes app navigation.
+
+Priority: Medium
+Status: Implemented
